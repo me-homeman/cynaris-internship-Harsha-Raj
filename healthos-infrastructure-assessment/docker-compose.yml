@@ -1,0 +1,33 @@
+version: "3.8"
+
+# Isolated local lab environment for non-destructive port, TLS, and configuration auditing
+services:
+  patient-portal-lab:
+    image: nginx:alpine
+    container_name: healthos-portal-lab
+    ports:
+      - "127.0.0.1:8081:80"
+    networks:
+      - healthos_lab_net
+
+  pacs-smb-lab:
+    image: dperson/samba
+    container_name: healthos-pacs-lab
+    command: '-s "pacs_archive;/mount;yes;yes;yes"'
+    ports:
+      - "127.0.0.1:4450:445"
+    networks:
+      - healthos_lab_net
+
+  iomt-gateway-lab:
+    image: python:3.11-alpine
+    container_name: healthos-iomt-lab
+    command: python3 -m http.server 8080
+    ports:
+      - "127.0.0.1:8082:8080"
+    networks:
+      - healthos_lab_net
+
+networks:
+  healthos_lab_net:
+    driver: bridge

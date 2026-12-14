@@ -1,0 +1,13 @@
+# Nmap 7.94SVN scan initiated against isolated HealthOS Medical lab replica (127.0.0.1)
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.00012s latency).
+
+PORT     STATE SERVICE       VERSION
+4450/tcp open  microsoft-ds  Samba smbd 4.x (Simulated Windows 7 PACS SMBv1 Exposure)
+8081/tcp open  http          nginx 1.25.x (Simulated Patient Portal HTTP Endpoint)
+8082/tcp open  http          SimpleHTTPServer 0.6 / Python 3.11 (Simulated IoMT Admin Console)
+
+# Audit Observations:
+# 1. Port 4450/tcp exposes unencrypted SMB file sharing analogous to legacy PACS-SERVER-02.
+# 2. Ports 8081/tcp and 8082/tcp serve unencrypted HTTP without TLS 1.3 enforcement.
+Nmap done: 1 IP address (1 host up) scanned in 6.42 seconds
